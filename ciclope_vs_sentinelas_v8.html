@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ciclope vs Sentinelas & Doutor Doom</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div id="hud">
+  <div class="hud-box">PTS: <span id="sc">0</span></div>
+  <div class="hud-box">ONDA <span id="wv">1</span>/30</div>
+  <div class="hud-box">HP<div class="hp-bg"><div id="hp-fill"></div></div></div>
+  <button id="menu-open" class="menu-open">MENU</button>
+  <button id="shop-open" class="shop-open">LOJA <span id="coin-count">0</span></button>
+</div>
+<div id="boss-hud"><div id="boss-name">MINI DOOM</div><div id="boss-bg"><div id="boss-fill"></div></div></div>
+<canvas id="c"></canvas>
+<div id="ctrls">
+  <div class="dpad">
+    <button class="cbtn" id="b-up">▲</button>
+    <button class="cbtn" id="b-dn">▼</button>
+  </div>
+  <div class="acts">
+    <button id="btn-visor">TIRAR ÓCULOS<span id="visor-sub">PRONTO!</span></button>
+    <button id="btn-fire">LASER</button>
+  </div>
+</div>
+<div id="ov">
+  <h1 id="ov-t">CICLOPE: SALA DE PERIGO</h1>
+  <p id="ov-d">Destrua Sentinelas, colete cubinhos verdes raros e enfrente os <b>Mini Dooms</b> a cada 5 ondas (ficando cada vez mais fortes até a forma máxima na Onda 20) antes do <b>DOOM SUPREMO</b> na Onda 30!</p>
+  <button id="sbtn">INICIAR TREINO</button>
+</div>
+<div id="shop" aria-label="Loja de melhorias">
+  <div class="shop-panel">
+    <div class="shop-header">
+      <div>
+        <span class="shop-kicker">LABORATÓRIO X-MEN</span>
+        <h2>LOJA DE MELHORIAS</h2>
+      </div>
+      <div class="shop-balance">MOEDAS <span id="shop-coins">0</span></div>
+    </div>
+    <div class="shop-grid">
+      <article class="shop-item">
+        <div class="shop-icon">HP</div>
+        <h3>ARMADURA</h3>
+        <p>+20 de vida máxima por nível.</p>
+        <div class="shop-level">NÍVEL <span data-level="armor">0</span></div>
+        <button class="buy-button" data-upgrade="armor">COMPRAR <span data-cost="armor"></span></button>
+      </article>
+      <article class="shop-item">
+        <div class="shop-icon">LASER</div>
+        <h3>RAYO POTENTE</h3>
+        <p>+25% de dano do laser por nível.</p>
+        <div class="shop-level">NÍVEL <span data-level="laser">0</span></div>
+        <button class="buy-button" data-upgrade="laser">COMPRAR <span data-cost="laser"></span></button>
+      </article>
+      <article class="shop-item">
+        <div class="shop-icon">VISOR</div>
+        <h3>VISOR ÔMEGA</h3>
+        <p>+0,6 segundo no visor por nível.</p>
+        <div class="shop-level">NÍVEL <span data-level="visor">0</span></div>
+        <button class="buy-button" data-upgrade="visor">COMPRAR <span data-cost="visor"></span></button>
+      </article>
+      <article class="shop-item">
+        <div class="shop-icon">RECARGA</div>
+        <h3>CARREGADOR</h3>
+        <p>O visor recarrega mais rápido.</p>
+        <div class="shop-level">NÍVEL <span data-level="charge">0</span></div>
+        <button class="buy-button" data-upgrade="charge">COMPRAR <span data-cost="charge"></span></button>
+      </article>
+    </div>
+    <button id="shop-close" class="shop-close">FECHAR</button>
+  </div>
+</div>
+<div id="game-menu" aria-label="Menu do jogo">
+  <div class="menu-panel">
+    <div class="menu-header">
+      <span class="menu-kicker">OPÇÕES DO JOGO</span>
+      <h2>MENU</h2>
+    </div>
+    <div class="menu-option">
+      <label for="volume-slider">VOLUME <span id="volume-value">70%</span></label>
+      <input id="volume-slider" type="range" min="0" max="100" value="70" />
+    </div>
+    <div class="menu-actions">
+      <button id="save-game" class="menu-button primary">SALVAR JOGO</button>
+      <button id="load-game" class="menu-button">CONTINUAR SALVO</button>
+      <button id="reset-save" class="menu-button danger">APAGAR SAVE</button>
+    </div>
+    <p id="save-status" class="save-status">Nenhuma partida salva.</p>
+    <button id="menu-close" class="menu-close">VOLTAR</button>
+  </div>
+</div>
+
+
+  <script src="game.js"></script>
+</body>
+</html>
